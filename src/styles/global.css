@@ -1,0 +1,666 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import '../../design-system/variables.css';
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+a { color: var(--text-link); text-decoration: none; transition: color var(--duration-fast) var(--ease-default); }
+a:hover { color: var(--color-primary-500); }
+
+/* ==================== Keyframes ==================== */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ==================== Utility Classes ==================== */
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.5s var(--ease-out) both;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s var(--ease-out) both;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.4s var(--ease-out) both;
+}
+
+/* Stagger children animation */
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 80ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 160ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 320ms; }
+
+/* ==================== Gradient Backgrounds ==================== */
+
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+}
+
+.bg-gradient-hero {
+  background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 30%, #E0E7FF 70%, #F5F3FF 100%);
+}
+
+.bg-gradient-card {
+  background: linear-gradient(180deg, #ffffff 0%, #F8FAFC 100%);
+}
+
+/* ==================== Glass Effect ==================== */
+
+.glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ==================== Enhanced Card Hover ==================== */
+
+.card-hover {
+  transition: all var(--duration-normal) var(--ease-default);
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ==================== Score Circle ==================== */
+
+.score-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-weight: 700;
+  font-size: 20px;
+  transition: transform var(--duration-normal) var(--ease-bounce);
+}
+
+.score-circle:hover {
+  transform: scale(1.08);
+}
+
+.score-high { background: rgba(34,197,94,0.1); border: 2.5px solid #22C55E; color: #22C55E; }
+.score-medium { background: rgba(245,158,11,0.1); border: 2.5px solid #F59E0B; color: #F59E0B; }
+.score-low { background: rgba(239,68,68,0.1); border: 2.5px solid #EF4444; color: #EF4444; }
+
+/* ==================== Custom Scrollbar ==================== */
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* ==================== Page Title ==================== */
+
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  position: relative;
+  padding-left: 14px;
+}
+
+.page-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #2563EB, #7C3AED);
+}
+
+/* ==================== Stat Card ==================== */
+
+.stat-card {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all var(--duration-normal) var(--ease-default);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+/* ==================== Feature Card ==================== */
+
+.feature-card {
+  border-radius: 16px;
+  border: 1px solid #E2E8F0;
+  background: #fff;
+  padding: 32px 24px;
+  text-align: center;
+  transition: all var(--duration-normal) var(--ease-default);
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2563EB, #7C3AED);
+  transform: scaleX(0);
+  transition: transform var(--duration-normal) var(--ease-default);
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+  border-color: transparent;
+}
+
+.feature-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* ==================== Icon Wrapper ==================== */
+
+.icon-wrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 26px;
+  transition: transform var(--duration-normal) var(--ease-bounce);
+}
+
+.feature-card:hover .icon-wrapper {
+  transform: scale(1.1);
+}
+
+.icon-blue { background: linear-gradient(135deg, #DBEAFE, #BFDBFE); color: #2563EB; }
+.icon-cyan { background: linear-gradient(135deg, #CFFAFE, #A5F3FC); color: #0891B2; }
+.icon-green { background: linear-gradient(135deg, #DCFCE7, #BBF7D0); color: #16A34A; }
+.icon-purple { background: linear-gradient(135deg, #EDE9FE, #DDD6FE); color: #7C3AED; }
+.icon-orange { background: linear-gradient(135deg, #FEF3C7, #FDE68A); color: #D97706; }
+.icon-pink { background: linear-gradient(135deg, #FCE7F3, #FBCFE8); color: #DB2777; }
+
+/* ==================== Step Card ==================== */
+
+.step-card {
+  border-radius: 14px;
+  padding: 28px 20px;
+  text-align: center;
+  position: relative;
+  transition: all var(--duration-normal) var(--ease-default);
+}
+
+.step-card:hover {
+  transform: translateY(-3px);
+}
+
+.step-number {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  margin: 0 auto 12px;
+  background: linear-gradient(135deg, #2563EB, #3B82F6);
+  color: #fff;
+}
+
+/* ==================== Auth Card ==================== */
+
+.auth-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  border: 1px solid #E2E8F0;
+  overflow: hidden;
+}
+
+.auth-header {
+  background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+  padding: 28px 24px;
+  text-align: center;
+  color: #fff;
+}
+
+/* ==================== Match Detail ==================== */
+
+.match-score-circle {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin: 0 auto;
+  transition: transform var(--duration-normal) var(--ease-bounce);
+}
+
+.match-score-circle:hover {
+  transform: scale(1.05);
+}
+
+/* ==================== Sidebar Logo ==================== */
+
+.sidebar-logo {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #2563EB, #7C3AED);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+}
+
+/* ==================== Ant Overrides ==================== */
+
+.ant-card {
+  border-radius: 12px !important;
+  border-color: #E2E8F0 !important;
+}
+
+.ant-card-head {
+  border-bottom-color: #F1F5F9 !important;
+}
+
+.ant-card-head-title {
+  font-weight: 600 !important;
+}
+
+.ant-btn-primary {
+  border-radius: 8px !important;
+}
+
+.ant-input, .ant-input-affix-wrapper, .ant-select-selector, .ant-picker {
+  border-radius: 8px !important;
+}
+
+.ant-table-wrapper .ant-table {
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.ant-tag {
+  border-radius: 6px !important;
+}
+
+.ant-upload-drag {
+  border-radius: 12px !important;
+  border-color: #CBD5E1 !important;
+  transition: all var(--duration-fast) var(--ease-default) !important;
+}
+
+.ant-upload-drag:hover {
+  border-color: #2563EB !important;
+  background: #F8FAFC !important;
+}
+
+.ant-progress-inner {
+  border-radius: 4px !important;
+}
+
+.ant-list-item {
+  transition: background var(--duration-fast) var(--ease-default) !important;
+}
+
+.ant-form-item-label > label {
+  font-weight: 500 !important;
+  color: #374151 !important;
+}
+
+/* ==================== Dashboard Welcome Banner ==================== */
+
+.dashboard-welcome {
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px 36px;
+  color: #0F172A;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 28px;
+  border: 1px solid #F1F5F9;
+}
+
+.dashboard-welcome::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: #EFF6FF;
+  pointer-events: none;
+}
+
+.dashboard-welcome::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  right: 8%;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: #F5F3FF;
+  pointer-events: none;
+}
+
+.dashboard-welcome h3 {
+  color: #0F172A !important;
+  margin-bottom: 6px !important;
+}
+
+.dashboard-welcome .welcome-subtitle {
+  color: #94A3B8;
+  font-size: 14px;
+}
+
+/* ==================== Enhanced Stat Card ==================== */
+
+.stat-card-enhanced {
+  border-radius: 14px;
+  border: 1px solid #E2E8F0;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--duration-normal) var(--ease-default);
+}
+
+.stat-card-enhanced:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  border-color: #DBEAFE;
+}
+
+.stat-card-enhanced::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: 0 14px 0 80px;
+  opacity: 0.06;
+  pointer-events: none;
+  transition: opacity var(--duration-normal) var(--ease-default);
+}
+
+.stat-card-enhanced:hover::after {
+  opacity: 0.1;
+}
+
+.stat-card-enhanced.accent-blue::after { background: #2563EB; }
+.stat-card-enhanced.accent-green::after { background: #16A34A; }
+.stat-card-enhanced.accent-purple::after { background: #7C3AED; }
+.stat-card-enhanced.accent-orange::after { background: #D97706; }
+.stat-card-enhanced.accent-pink::after { background: #DB2777; }
+.stat-card-enhanced.accent-cyan::after { background: #0891B2; }
+
+/* ==================== Section Card ==================== */
+
+.section-card {
+  border-radius: 14px;
+  border: 1px solid #E2E8F0;
+  background: #fff;
+  margin-top: 24px;
+  overflow: hidden;
+  transition: box-shadow var(--duration-normal) var(--ease-default);
+}
+
+.section-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.section-card .ant-card-head {
+  padding: 16px 24px;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.section-card .ant-card-body {
+  padding: 16px 24px 20px;
+}
+
+/* ==================== Dashboard List Item ==================== */
+
+.dashboard-list-item {
+  border-radius: 10px;
+  padding: 16px 18px !important;
+  margin-bottom: 10px !important;
+  border: 1px solid #F1F5F9 !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer;
+}
+
+.dashboard-list-item:hover {
+  border-color: #DBEAFE !important;
+  background: #F8FAFC !important;
+  transform: translateX(4px);
+}
+
+/* ==================== Quick Action Button ==================== */
+
+.quick-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+  background: #fff;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quick-action-btn:hover {
+  border-color: #DBEAFE;
+  background: #EFF6FF;
+  color: #2563EB;
+}
+
+.quick-action-btn .action-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* ==================== Score Badge ==================== */
+
+.score-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.score-badge.high {
+  background: rgba(34, 197, 94, 0.1);
+  color: #16A34A;
+}
+
+.score-badge.medium {
+  background: rgba(245, 158, 11, 0.1);
+  color: #D97706;
+}
+
+.score-badge.low {
+  background: rgba(239, 68, 68, 0.1);
+  color: #DC2626;
+}
+
+/* ==================== Page Header ==================== */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.page-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.page-header-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.page-header-icon.blue { background: linear-gradient(135deg, #DBEAFE, #BFDBFE); color: #2563EB; }
+.page-header-icon.purple { background: linear-gradient(135deg, #EDE9FE, #DDD6FE); color: #7C3AED; }
+.page-header-icon.green { background: linear-gradient(135deg, #DCFCE7, #BBF7D0); color: #16A34A; }
+.page-header-icon.cyan { background: linear-gradient(135deg, #CFFAFE, #A5F3FC); color: #0891B2; }
+.page-header-icon.orange { background: linear-gradient(135deg, #FEF3C7, #FDE68A); color: #D97706; }
+
+.page-header-text h3 {
+  margin: 0 !important;
+  font-weight: 700 !important;
+  font-size: 22px !important;
+  color: #0F172A;
+}
+
+.page-header-subtitle {
+  color: #94A3B8;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+/* ==================== Form Card ==================== */
+
+.form-card {
+  border-radius: 14px;
+  border: 1px solid #E2E8F0;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.form-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2563EB, #7C3AED);
+}
+
+/* ==================== Back Button ==================== */
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+  background: #fff;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 16px;
+}
+
+.back-btn:hover {
+  border-color: #DBEAFE;
+  background: #EFF6FF;
+  color: #2563EB;
+}
+
+/* ==================== Auth Page Responsive ==================== */
+
+@media (max-width: 768px) {
+  .auth-page > div {
+    width: 100% !important;
+    border-radius: 0 !important;
+  }
+
+  .auth-left-panel {
+    display: none !important;
+  }
+
+  .dashboard-welcome {
+    padding: 24px 20px;
+  }
+
+  .dashboard-welcome::before {
+    width: 180px;
+    height: 180px;
+  }
+}
